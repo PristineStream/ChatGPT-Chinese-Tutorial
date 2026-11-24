@@ -13,21 +13,18 @@
 <!-- WEEKLY_CHINESE_LLM_UPDATE:START -->
 ## 每周精选更新
 
-> 自动生成时间：2026-11-23。重点检索 2026-11-16 至 11-23 的官方博客与论文原文；保留少量明确标记的旧论文修订或补充材料。英文资料统一用中文总结；所有论文/厂商指标均视为作者自报，未做独立复现。
+> 自动生成时间：2026-11-23。每周从全网筛选近期 ChatGPT / LLM / Agent / RAG / MCP / 后训练 / 多模态等高价值学习资源；候选资料不限中文，英文资料也会纳入，最终统一用中文表达学习价值。
 
-| 推荐 | 方向 | 资源 | 来源 / 时间 | 为什么值得学 |
+| 推荐 | 方向 | 资源 | 来源 | 推荐理由 |
 | ---- | ---- | ---- | ---- | ---- |
-| 1 | Judge / Rubric Reward | [Reward Gain Imbalance / DCC](https://arxiv.org/abs/2611.24005) | arXiv · 11-18 首发 | 揭示不同 Rubric 维度的评分增益差异会改变候选排序；简单统一尺度甚至可能降低准确率。提出 Dual-Center Clipping，限制极端维度对候选分差的过度支配。适合研究多维 Judge→RL Reward 聚合。 |
-| 2 | 多模态 / 中英双语开源模型 | [WeMM-Video](https://arxiv.org/abs/2611.26409) | arXiv / 腾讯微信视觉 · 11-19 首发 | 2B/4B/9B/35B-A3B 中英双语音视频理解模型，同时处理视频画面与原声，提供 Instruct/Thinking 双模式；约 1.2T 多模态 token 训练，使用多教师 OPD、MrDPO 和专项 RL。模型与评测链路已公开。 |
-| 3 | Agent RL / 自动化研究 | [Agent² RL-Bench（v3）](https://arxiv.org/abs/2604.10547) | arXiv · 04-12 首发、11-19 更新 v3 | 以隔离 workspace、固定预算、评测 API 测试 Agent 能否自主设计、调试和执行 SFT→online RL 流程；6 个任务涵盖规则优化、Judge 优化与在线轨迹 RL。新版提示能成功运行 online RL 不等于能稳定泛化。 |
-| 4 | Agent Harness / 自愈工作流 | [OpenAI Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/) | OpenAI Engineering · 11-19 | Codex 驱动性能回归自治闭环：告警→调查→根因→提交修复→人审→部署后验证；由 Task Service、Dispatch Loop、云端执行和订阅唤醒组成。官方报告 3 个多月处理 1700+ 次调查，定位 600+ 个根因。 |
-| 5 | ChatGPT / 模型系统 | [GPT-6.2 Astra / Sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/) | OpenAI · 本周官方发布 | 强调复杂专业任务、代码与计算机操作质量，同时降低每任务成本。官方建议保持 Prompt prefix 稳定以改善跨轮缓存；应按 E2E 成功率、单位成功成本、p95 RT 和多轮稳定性评估，而非只看静态榜单。 |
-| 6 | 研究 Agent / 可靠性 | [Research Acceleration: The Jagged Frontier](https://openai.com/index/research-acceleration-jagged-frontier/) | OpenAI Research · 11-18 | 内部测量显示 2–4 小时任务的自主成功率从 3 月 23% 增至 10 月 46%，但不同任务存在明显差距：训练监控 79%，启动训练 35%，推理服务代码 25%。提示必须按任务类型报告 Agent 成功率。 |
-| 7 | Computer Use / 端到端评测 | [Computer-use Agents for Healthcare Teams](https://openai.com/index/advancing-computer-use-for-healthcare-teams/) | OpenAI · 11-16 | 以跨 EHR 与保险门户的多步流程演示动作执行与人工审阅；325 个受审任务中 99% 被评为临床安全，646 份帮助性评估中 93% 获较高评分。数字仅适用于所测流程，重点学习动作/产物审查、审批及审计。 |
-| 8 | Agentic RAG / 分阶段评测 | [RAGCap-Bench](https://aclanthology.org/2026.aacl-long.245/) | AACL-IJCNLP 2026 · 11 月正式发表（补充） | 针对多跳 Agentic RAG 拆解中间推理/检索能力与错误类型，不只看最终 Answer EM。适合把检索遗漏、Query 分解、证据组合、工具结果理解单独量化。 |
-| 9 | RAG / 自动优化 Query Rewrite | [RAG-FGO](https://arxiv.org/abs/2611.17788) | arXiv · 11-13 首发（补充） | 将 Prompt 模板与解码参数联合建模为离散-连续黑盒优化；结合全局搜索、局部扰动和 elite memory 缓解 noisy retrieval feedback。评测时须控制相同 Retriever / Index 和调用预算。 |
-| 10 | MCP / 协议工程 | [MCP 发布节奏与文件扩展](https://blog.modelcontextprotocol.io/) | MCP 官方 · 11-10/11（补充） | 官方开始探索文件上传/下载扩展，并将后续规范改为半年节奏，下一目标 2027-03-30；目前正式规范仍是 2026-07-28。工程重点是外置文件传输、授权与渐进发布，勿将草案写成稳定版。 |
-| 11 | Agent 安全 / 沙箱与监控 | [Managing Frontier AI Risk](https://openai.com/index/managing-frontier-ai-risk/) | OpenAI · 11-18 | 在研究、内部使用与外部部署三个阶段采用多层隔离、行为监控和系统级授权，强调单纯 sandbox 不够。可借鉴到 tool-agent 的状态验证、越权动作阻止及审计。 |
+| 1 | AI Agent / 工具调用 | [launchdarkly-labs/devrel-agents-tutorial](https://github.com/launchdarkly-labs/devrel-agents-tutorial) | GitHub | 英文资源，建议关注：Multi-agent AI chatbot with dynamic    configuration using LangGraph   workflows, RAG search, MCP tools,   and LaunchDarkly AI Configs.   Control AI behavior, swap models   (Claude...（⭐ 7；更新 2026-11-23） |
+| 2 | RAG / AI 搜索 | [kawsar-95/ai-learning-roadmap](https://github.com/kawsar-95/ai-learning-roadmap) | GitHub | 英文资源，建议关注：Single-file HTML reference guides on LLM Fundamentals, Prompt Engineering, and Context Engineering — dual-voice (technical + layman's terms) with diagrams and cited research.（⭐ 1；更新 2026-11-23） |
+| 3 | AI Agent / 工具调用 | [FeelingLynxReflect/claude-code-best-practices-software](https://github.com/FeelingLynxReflect/claude-code-best-practices-software) | GitHub | 英文资源，建议关注：Claude Code Practices Software - engineering workflow guide and configuration toolkit designed for structured prompting, CLAUDE.md rule management, automated hooks, and context opt...（⭐ 1；更新 2026-11-20） |
+| 4 | AI Agent / 工具调用 | [JackChiu-tszkit/agent-harness-starter](https://github.com/JackChiu-tszkit/agent-harness-starter) | GitHub | 英文资源，建议关注：A practical guide to Agent Harness architecture, covering context management, task orchestration, prompt engineering, model routing, memory, guardrails, agent runtime, observabilit...（⭐ 1；更新 2026-11-10） |
+| 5 | AI Agent / 工具调用 | [When to Test, Repair, or Regenerate: Decision-Guided Efficient RTL Generation](http://arxiv.org/abs/2611.28667v1) | arXiv | 英文资源，建议关注：Large language models (LLMs) can generate register-transfer-level (RTL) designs from natural-language specifications. To improve functional correctness, many RTL agents use simulat...（paper；更新 2026-11-21） |
+| 6 | RAG / AI 搜索 | [haruaki-lab/qwen3.5-0.8b-rag-answerer](https://huggingface.co/haruaki-lab/qwen3.5-0.8b-rag-answerer) | Hugging Face | 近期更新模型，tags: transformers, safetensors, qwen3_5, image-text-to-text, llm-course-final-2026, rag, multi-hop-qa, grpo（likes 0；更新 2026-11-24） |
+| 7 | 开源模型 / 模型平台 | [drvgautam/primer-on-aiengineering](https://github.com/drvgautam/primer-on-aiengineering) | GitHub | 英文资源，建议关注：Short, worked, runnable guides to how large language models work, with a notebook per guide and a PDF book（⭐ 0；更新 2026-11-21） |
+| 8 | AI Agent / 工具调用 | [XAIHT/Tlamatini](https://github.com/XAIHT/Tlamatini) | GitHub | 英文资源，建议关注：Speak an idea. Build the real thing. Tlamatini brings AI to code, 3D worlds and hardware: voice, live editor tutoring, 86 workflow agents, 110 tools, Unreal Engine, Blender, STM32,...（⭐ 15；更新 2026-11-22） |
 
 <!-- WEEKLY_CHINESE_LLM_UPDATE:END -->
 
