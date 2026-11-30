@@ -6,25 +6,31 @@
 
 > 本仓库持续更新中文 LLM 学习资源，涵盖国产大模型、开源模型、论文精读、微调部署、强化学习训练、AI Agent、RAG、MCP、A2A、上下文工程、Prompt 工程、推理优化、安全对齐、自进化智能体等内容。
 >
-> 最近更新：2026 年 11 月 23 日
+> 最近更新：2026 年 11 月 30 日
 
 ---
 
 <!-- WEEKLY_CHINESE_LLM_UPDATE:START -->
 ## 每周精选更新
 
-> 自动生成时间：2026-11-23。每周从全网筛选近期 ChatGPT / LLM / Agent / RAG / MCP / 后训练 / 多模态等高价值学习资源；候选资料不限中文，英文资料也会纳入，最终统一用中文表达学习价值。
+> 自动生成时间：2026-11-30。本期聚焦事实级 Reward、知识覆盖评测、索引后训练、Agent Memory / Context Harness、多语言及多模态搜索。
 
-| 推荐 | 方向 | 资源 | 来源 | 推荐理由 |
+| 推荐 | 方向 | 资源 | 来源 / 时间 | 推荐理由 |
 | ---- | ---- | ---- | ---- | ---- |
-| 1 | AI Agent / 工具调用 | [launchdarkly-labs/devrel-agents-tutorial](https://github.com/launchdarkly-labs/devrel-agents-tutorial) | GitHub | 英文资源，建议关注：Multi-agent AI chatbot with dynamic    configuration using LangGraph   workflows, RAG search, MCP tools,   and LaunchDarkly AI Configs.   Control AI behavior, swap models   (Claude...（⭐ 7；更新 2026-11-23） |
-| 2 | RAG / AI 搜索 | [kawsar-95/ai-learning-roadmap](https://github.com/kawsar-95/ai-learning-roadmap) | GitHub | 英文资源，建议关注：Single-file HTML reference guides on LLM Fundamentals, Prompt Engineering, and Context Engineering — dual-voice (technical + layman's terms) with diagrams and cited research.（⭐ 1；更新 2026-11-23） |
-| 3 | AI Agent / 工具调用 | [FeelingLynxReflect/claude-code-best-practices-software](https://github.com/FeelingLynxReflect/claude-code-best-practices-software) | GitHub | 英文资源，建议关注：Claude Code Practices Software - engineering workflow guide and configuration toolkit designed for structured prompting, CLAUDE.md rule management, automated hooks, and context opt...（⭐ 1；更新 2026-11-20） |
-| 4 | AI Agent / 工具调用 | [JackChiu-tszkit/agent-harness-starter](https://github.com/JackChiu-tszkit/agent-harness-starter) | GitHub | 英文资源，建议关注：A practical guide to Agent Harness architecture, covering context management, task orchestration, prompt engineering, model routing, memory, guardrails, agent runtime, observabilit...（⭐ 1；更新 2026-11-10） |
-| 5 | AI Agent / 工具调用 | [When to Test, Repair, or Regenerate: Decision-Guided Efficient RTL Generation](http://arxiv.org/abs/2611.28667v1) | arXiv | 英文资源，建议关注：Large language models (LLMs) can generate register-transfer-level (RTL) designs from natural-language specifications. To improve functional correctness, many RTL agents use simulat...（paper；更新 2026-11-21） |
-| 6 | RAG / AI 搜索 | [haruaki-lab/qwen3.5-0.8b-rag-answerer](https://huggingface.co/haruaki-lab/qwen3.5-0.8b-rag-answerer) | Hugging Face | 近期更新模型，tags: transformers, safetensors, qwen3_5, image-text-to-text, llm-course-final-2026, rag, multi-hop-qa, grpo（likes 0；更新 2026-11-24） |
-| 7 | 开源模型 / 模型平台 | [drvgautam/primer-on-aiengineering](https://github.com/drvgautam/primer-on-aiengineering) | GitHub | 英文资源，建议关注：Short, worked, runnable guides to how large language models work, with a notebook per guide and a PDF book（⭐ 0；更新 2026-11-21） |
-| 8 | AI Agent / 工具调用 | [XAIHT/Tlamatini](https://github.com/XAIHT/Tlamatini) | GitHub | 英文资源，建议关注：Speak an idea. Build the real thing. Tlamatini brings AI to code, 3D worlds and hardware: voice, live editor tutoring, 86 workflow agents, 110 tools, Unreal Engine, Blender, STM32,...（⭐ 15；更新 2026-11-22） |
+| 1 | Agent RL / Reward | [Learning from Unreliable Operator References](https://arxiv.org/abs/2611.34341) | arXiv · 11-25 | 将人工客服回复拆为可验证事实，再用证据支持度和事实覆盖设计 GRPO 奖励。离线幻觉标记率由 SFT 的 13.6% 降至 8.6%；线上与旧流程机器人对照，无人工介入结单占比由 63.3% 升至 80.8%，两组比较不可混同。 |
+| 2 | Deep Research / Rubric | [DRBench Pro](https://arxiv.org/abs/2611.34852) | arXiv · 11-25 | 以知识树关系生成有证据支撑的 Rubric，分别度量研究广度和深度。144 个案例、24 个领域、44,102 个 Rubric；16 个 Agent 中最高综合覆盖率仅 57.04%。 |
+| 3 | RAG / 检索后训练 | [ConTra](https://arxiv.org/abs/2611.34366) | arXiv · 11-25 | 用冻结 Embedding、Reranker、事实验证与长度控制训练轻量文档前缀生成器，离线生成一次、跨查询复用。2B 模型在作者测试中比强基线最高多 3.15 分，短文档建索引分别快 7.74 倍和 2.15 倍。 |
+| 4 | Agent Context / 推理系统 | [Letting Models Manage Their Own Context](https://arxiv.org/abs/2611.34147) | arXiv · 11-25 | 让模型通过 context API 主动决定何时、压缩什么；OfficeQA Pro v2 的 32K 预算下 GPT-6.1 从 21% 到 56%；复用未变后缀 KV 的实验中 prefill 计算最多减少 15%。 |
+| 5 | Agent Memory / 自优化 | [HoMe](https://arxiv.org/abs/2611.34624) | arXiv · 11-25 | 通过 session 级记忆版本、执行轨迹、候选门控、快速测试及构建结果复用优化 Memory Harness；在 ReMe 的两个长期记忆基准上各用六次正式候选评估（另有完整初评），改善效果并降低 query-time token。 |
+| 6 | Skill 自进化 | [When Skills Fail to Compose](https://arxiv.org/abs/2611.34398) | arXiv · 11-25 | 冻结模型的独立 soft-prompt skill 即使单独有效，也可能无法直接组合。受控任务单次组合平均准确率最高仅 7.6%，显式中间结果的两次调用为 88.2%–100%；不能直接外推到文本 SKILL.md。 |
+| 7 | 中文 LLM / 多语言 Judge | [腾讯 Hy-MT3 与 TransRubric](https://github.com/Tencent-Hunyuan/Hy-MT3) | 官方 GitHub · 11-24 | 开放 1.8B、7B、30B-A3B 翻译权重，覆盖 102 种语言，同时提供样本级翻译 Rubric 和 Judge Prompt。WMT26 评估中的 pairwise accuracy 为 59.91%，作者报告超过 10 位标注员中的 7 位；不代表通用 Judge 已超过人类。 |
+| 8 | 多语言搜索 | [OneQuery](https://arxiv.org/abs/2611.33653) | arXiv · 11-25 | 统一语言识别、拼写纠错、翻译、Query Tagging 为 schema 约束生成，使用三阶段训练及多任务 RL；作者报告跨模型规模有效，并有 AliExpress 线上实验。 |
+| 9 | 多模态检索 | [MulCLIP](https://arxiv.org/abs/2611.34083) | arXiv · 11-25 | 不依赖 region proposals，通过长短描述全局对齐、词与 patch 重建、子描述与 patch 对齐改善细粒度长文本图搜；代码按论文说明计划公开，未确认已经发布。 |
+| 10 | 长上下文推理 | [DFly2](https://arxiv.org/abs/2611.34776) | arXiv · 11-25 | 草稿模型共享目标模型的 KV 与稀疏注意力索引，不另建自身 cache。在两个 64K 高并发实验、相同单用户 decode 速度下，吞吐比基线高 62% 和 81%；不等于所有任务的端到端加速。 |
+| 11 | 中文开源权重 / 长程 Agent | [ERNIE 5.5 Flash Preview](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) | 官方模型卡 · 本周权重发布 | 280B 总参数、14B 激活、1M 上下文的文本 MoE，提供不同精度权重及 DSpark draft head；中间后训练 checkpoint，并非训练终版。 |
+| 12 | 多模态语音 Agent 评测 | [μ-Bench](https://arxiv.org/abs/2611.34920) | arXiv · 11-25 | 100 场景、20 领域、800 个多用户语音交互案例，联合检查用户目标、权限、隐私与终态；评测 13 个系统，适合学习多用户归属与对话线程错误诊断。 |
+| 13 | MCP / 协议与扩展 | [Two Years of MCP Builders](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/) | 官方博客 · 11-24 | 协议两周年回顾，结合官方 07-28 规范及 Skills Beta、文件传输实验扩展理解生命周期；未发现本周新核心规范。 |
+| 14 | ChatGPT / Agent 开发迁移 | [OpenAI API Changelog](https://developers.openai.com/api/docs/changelog) / [Deprecations](https://developers.openai.com/api/docs/deprecations) | 官方 · 11-24 更新 / 11-30 计划节点 | chat-latest 快照更新，新增结合临床专用检索索引的 Healthcare Harness；11-30 是 Agent Builder、旧 prompt objects 与 Evals 工作流迁移节点。按官方状态分别处理，不把计划日期等同于实测停服。 |
 
 <!-- WEEKLY_CHINESE_LLM_UPDATE:END -->
 
