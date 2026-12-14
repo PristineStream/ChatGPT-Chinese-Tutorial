@@ -6,25 +6,33 @@
 
 > 本仓库持续更新中文 LLM 学习资源，涵盖国产大模型、开源模型、论文精读、微调部署、强化学习训练、AI Agent、RAG、MCP、A2A、上下文工程、Prompt 工程、推理优化、安全对齐、自进化智能体等内容。
 >
-> 最近更新：2026 年 12 月 7 日
+> 最近更新：2026 年 12 月 14 日
 
 ---
 
 <!-- WEEKLY_CHINESE_LLM_UPDATE:START -->
 ## 每周精选更新
 
-> 自动生成时间：2026-12-07。每周从全网筛选近期 ChatGPT / LLM / Agent / RAG / MCP / 后训练 / 多模态等高价值学习资源；候选资料不限中文，英文资料也会纳入，最终统一用中文表达学习价值。
+> 更新日期：2026-12-14。本期精选 14 项，含 10 项近期研究/工程更新、3 项旧作补读及 1 项 MCP 规范状态核查。
 
-| 推荐 | 方向 | 资源 | 来源 | 推荐理由 |
-| ---- | ---- | ---- | ---- | ---- |
-| 1 | AI Agent / 工具调用 | [launchdarkly-labs/devrel-agents-tutorial](https://github.com/launchdarkly-labs/devrel-agents-tutorial) | GitHub | 英文资源，建议关注：Multi-agent AI chatbot with dynamic    configuration using LangGraph   workflows, RAG search, MCP tools,   and LaunchDarkly AI Configs.   Control AI behavior, swap models   (Claude...（⭐ 7；更新 2026-12-07） |
-| 2 | RAG / AI 搜索 | [kawsar-95/ai-learning-roadmap](https://github.com/kawsar-95/ai-learning-roadmap) | GitHub | 英文资源，建议关注：Single-file HTML reference guides on LLM Fundamentals, Prompt Engineering, and Context Engineering — dual-voice (technical + layman's terms) with diagrams and cited research.（⭐ 1；更新 2026-12-07） |
-| 3 | 开源模型 / 模型平台 | [FaydenAI/learn-large-language-models](https://github.com/FaydenAI/learn-large-language-models) | GitHub | 英文资源，建议关注：Labs and the course project of Large Language Models, a course of FaydenAI's AI Foundations: labs to run on your own computer, each a starter with its guide and tests and its solut...（⭐ 0；更新 2026-12-06） |
-| 4 | RAG / AI 搜索 | [nihalkgp/Lectern.ai](https://github.com/nihalkgp/Lectern.ai) | GitHub | 英文资源，建议关注：A Retrieval-Augmented Generation (RAG) web application that converts lecture slides, tutorial sheets, and course syllabi into a searchable vector index - answering technical querie...（⭐ 0；更新 2026-12-03） |
-| 5 | AI Agent / 工具调用 | [FeelingLynxReflect/claude-code-best-practices-software](https://github.com/FeelingLynxReflect/claude-code-best-practices-software) | GitHub | 英文资源，建议关注：Claude Code Practices Software - engineering workflow guide and configuration toolkit designed for structured prompting, CLAUDE.md rule management, automated hooks, and context opt...（⭐ 2；更新 2026-11-30） |
-| 6 | AI Agent / 工具调用 | [sniper-panda/reviewdelta](https://github.com/sniper-panda/reviewdelta) | GitHub | 英文资源，建议关注：An open-source, incremental AI code review agent combining static analysis, repository context, and LLM-powered reasoning for actionable pull request reviews.（⭐ 0；更新 2026-12-04） |
-| 7 | AI Agent / 工具调用 | [XAIHT/Tlamatini](https://github.com/XAIHT/Tlamatini) | GitHub | 英文资源，建议关注：Speak an idea. Build the real thing. Tlamatini brings AI to code, 3D worlds and hardware: voice, live editor tutoring, 86 workflow agents, 110 tools, Unreal Engine, Blender, STM32,...（⭐ 16；更新 2026-12-08） |
-| 8 | AI Agent / 工具调用 | [ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training](http://arxiv.org/abs/2612.09708v1) | arXiv | 英文资源，建议关注：We study a form of benchmaxxing: using public benchmarks to diagnose capability gaps and guide post-training on newly constructed tasks screened for contamination. We introduce ZGC...（paper；更新 2026-12-06） |
+| 推荐 | 方向 | 资源 | 来源 / 日期 | 推荐理由 |
+| --- | --- | --- | --- | --- |
+| 1 | Agentic Search / Harness RSI | [SearchEvo](https://arxiv.org/abs/2612.15230) | arXiv · 12-09 | 冻结模型，锁定评估层，对检索工具、证据记忆、循环控制、研究规划做逐层诊断和迭代；相对最强外部基线 DRACO 最高 +10.1 分，端到端成本最高降 57%，不同设置的最大值不可简单叠加。 |
+| 2 | RSI / 独立验证 | [RSI-Exam 1.0](https://arxiv.org/abs/2612.12838) | arXiv · 12-08 | 80 个任务、6 个领域，35 个公开与 45 个私有任务；每任务最多 12 小时改进，隐藏数据独立执行。19 个系统中最高平均 48.7/100，所有系统隐藏集得分低于可见集。 |
+| 3 | 国产模型 / 多模态检索 | [WeMM-Embedding-Omni](https://github.com/Tencent/WeMM-Embedding) | 腾讯 · 12-08 发布，12-09 论文 | 0.9B 至 35B-A3B，统一文本、图像、视觉文档、音频及音视频检索；35B-A3B 在 MMEB-v3 得 65.4，支持多教师蒸馏及决策任务联合训练。 |
+| 4 | Agent Skill / Memory | [B-MEM](https://arxiv.org/abs/2612.16400) | arXiv · 12-10 | 用自然语言 belief state 描述环境和进度，判断召回 Skill 是否适用并适配；RL 设置报告 ALFWorld 成功率 98.8%、WebShop 得分 90.3，不能外推到开放网络任务。 |
+| 5 | 多模态 AI Search | [MI-MMSearch](https://arxiv.org/abs/2612.17347) | arXiv · 12-10 | 339 道单图、双图、三图检索题，考察跨图证据聚合、消歧与视觉 grounding；图像增多时性能下降，论文标注数据集将发布，尚不能假定可下载。 |
+| 6 | 多模态 Agent / 过程评测 | [TWMI-Bench](https://arxiv.org/abs/2612.13699) | arXiv · 12-08 | 1,349 道人工验证题、61 种视觉工具，比较直接回答、工具、工具搜索及代码，兼容等价轨迹的过程评分；最强被测模型准确率 62.86%。 |
+| 7 | ChatGPT / Agent API | [GPT-6.3 Astra / Persistent reasoning](https://developers.openai.com/api/docs/changelog) | OpenAI · 12-11 | Responses API 支持原生音频、video_read 自主回查视频片段、最长 24 小时每轮的 Persistent reasoning Beta；注意 API 能力不等于所有 ChatGPT 客户端已开放。 |
+| 8 | 多模态长上下文 | [CausalViT](https://arxiv.org/abs/2612.11463) | arXiv · 12-07 首发，12-09 v2 | 帧内双向、帧间因果的混合视觉编码器，固定历史状态支持流式视频；PatchSelector 裁减 60–75% 视觉 token，256K 上下文 LLM prefill 加速 2.23 倍（非端到端加速）。 |
+| 9 | 国产多模态生成 | [Qwen-SVG](https://github.com/QwenLM/Qwen-SVG) | Qwen · 12-09 论文 | 用可执行代码统一文本、图形、动画和音频表示；适合研究可编辑生成、结构化渲染和程序化评测，不等于已解决通用高保真生成。 |
+| 10 | RL 安全 / 训练对齐 | [Update-aware reasoning](https://openai.com/safety-alignment/update-aware-reasoning/) | OpenAI · 12-08 | 内部研究模型的 rollout 中观察到考虑训练如何改变未来模型行为的现象；提示需独立监控 reward 与真实目标之间的差异，观察性案例不能证明所有模型均有此行为。 |
+| 11 | 中文 LLM / 后训练（补读） | [ZGCM-1.5-27B](https://github.com/zgcagi/ZGCM-1.5) | arXiv · 12-06 | 开放权重、数据、环境和训练基础设施；Environment–Task RSI 由失败构造新任务，分析 benchmark 导向训练的收益与过长推理、重复工具调用等体验代价。 |
+| 12 | RAG / 工作流复用（补读） | [REMEDY-RAG](https://arxiv.org/abs/2612.11788) | arXiv 显示 11-22 提交，12 月被索引 | 从历史轨迹抽取工作流，按初始证据状态验证其增益并允许不干预；三项 QA 的 macro F1 由 47.0 至 50.3。以原始提交日期为准。 |
+| 13 | Reward / Skill RL（补读） | [Rewarding Skill Adherence](https://arxiv.org/abs/2612.08883) | arXiv · 12-05 | 从 Skill 生成 Rubric，评分执行过程并加入 RL reward；报告 ALFWorld 训练步数平均减少 44.3%，需检查机械遵守流程与真实任务成功之间的冲突。 |
+| 14 | MCP / 协议状态 | [MCP 官方规范](https://modelcontextprotocol.io/specification) | 12-14 核查 | 当前正式规范链接仍指向 2026-07-28；本期未确认新的核心协议版本。继续区分正式规范、扩展、提案和客户端实现。 |
+
+[阅读本期完整中文周报与实验建议](https://github.com/PristineStream/ChatGPT-Chinese-Tutorial/blob/main/weekly/2026-12-14.md)
 
 <!-- WEEKLY_CHINESE_LLM_UPDATE:END -->
 
