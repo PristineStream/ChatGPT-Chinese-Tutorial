@@ -13,25 +13,18 @@
 <!-- WEEKLY_CHINESE_LLM_UPDATE:START -->
 ## 每周精选更新
 
-> 自动生成时间：2026-12-21。优先原始论文、官方模型卡和技术文档，按技术价值排序，不以 Star 数量为依据。论文数值为作者报告。
+> 自动生成时间：2026-12-21。每周从全网筛选近期 ChatGPT / LLM / Agent / RAG / MCP / 后训练 / 多模态等高价值学习资源；候选资料不限中文，英文资料也会纳入，最终统一用中文表达学习价值。
 
-| 推荐 | 方向 | 资源 | 来源 / 时间 | 推荐理由 |
+| 推荐 | 方向 | 资源 | 来源 | 推荐理由 |
 | ---- | ---- | ---- | ---- | ---- |
-| 1 | Judge / Rubric | [C-Bench](https://arxiv.org/abs/2612.25888) | 12-16 首稿 | 将规则拆成触发、前置条件、适用范围、失效条件，并逐步判定满足/违反/不适用。四领域最佳 Judge 的成对全对率仅 18.6%，而高分模型单项准确率超过 80%；两个指标的统计口径不同，不能直接相减。 |
-| 2 | Agent 后训练 / 环境合成 | [TraceGym](https://arxiv.org/abs/2612.23755) | 12-15 首稿 | 从失败提炼 failure contract，在独立训练任务池中最小修改环境、保留原验证器；225 个环境使 Qwen3.6-27B Terminal-Bench 2.1 成功率 48.8%→56.2%，同池普通 RL 为 50.3%；OOD TerminalWorld-Verified 44.5%→50.0%。 |
-| 3 | 中文 LLM / Computer Use | [DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/zh-cn/updates/) | 12-14 官方发布 | 联合 NVIDIA 与昇腾 950DT 训练，强化并行工具调用、长任务 CUA 与项目构建；官方 OSWorld V2.1 83.3 仅针对 82 道无网子集，不能与全量榜单直接比较。 |
-| 4 | 中文 Agent / 长期 Memory | [LifeArcBench](https://arxiv.org/abs/2612.26010) | 12-16 首稿 | 中文生活服务环境，10 个虚构 persona、600 个连续 episode、825 天；12 模型最佳成功率 78%。60 个长程无提示任务中，直接提供关键记录使四个代表模型从 13.3%–35.0% 升至 61.7%–86.7%，表明主动跨域查询规划是关键瓶颈。 |
-| 5 | 多模态 RL / GUI | [GSVPO](https://arxiv.org/abs/2612.28647) | 12-17 首稿 | 通过局部放大复看及跨轨迹坐标一致性产生连续奖励，不依赖真实坐标标签；无训练重排在 36 个模型×基准组合中改善 32 个，作者报告平均 +6.03pt。额外视觉推理成本须单测。 |
-| 6 | Agent / 失败归因 | [ModCue](https://arxiv.org/abs/2612.26013) | 12-16 首稿 | 每轨迹一次 LLM 抽取 Agent-Action-State，再用历史标注训练可疑度和状态转移模型；DeepSeek-V4-Flash 的 WHO 68.37%、精确 WHEN 37.77%，仍有明显归因误差。 |
-| 7 | 多 Agent / RSI | [AMMA: Rules, Not Roles](https://arxiv.org/abs/2612.28492) | 12-16 首稿 | 进化提案、资源分配、奖励、信息披露与贡献归因五类协调规则，而不是不断重写角色；代码执行和独立审计反馈仅用于下一轮，最终测试集不参与搜索。 |
-| 8 | Skills / 经验蒸馏 | [In-Context Skill Libraries (ICSL)](https://arxiv.org/abs/2612.23799) | 12-15 首稿 | 从成功及失败轨迹提炼文本 Skill，不更新权重；ALFWorld 与 TextCraft 最佳成功率分别 +26.0pt、+10.4pt，但 HotPotQA F1 0.828→0.825，无增益。 |
-| 9 | Research Agent / 独立验收 | [Audited Discovery](https://arxiv.org/abs/2612.23740) | 12-15 首稿 | 探索数据和审计数据分离，预先登记候选发现再控制 FDR；五系统原始报告错误发现占 18%–66%，审计后观测 FDR 至多 1.3%。四系统真发现数量减少 5.5%–35%，体现可靠性与产出权衡。 |
-| 10 | 多模态 Agent / 证据冲突 | [SOIN: Decision-Time Mediation](https://arxiv.org/abs/2612.28658) | 12-17 首稿 | Agent 即使检测到来源冲突也未必采取正确行动；执行前检查并向决策传递冲突信息，五模型受控冲突任务成功率达 62.51%–100%，也覆盖 DOM 与视觉冲突。不能推广为任意真实网页的成功率。 |
-| 11 | Agent Harness / Outcome Judge | [OpenAI Agents API Outcome](https://developers.openai.com/api/docs/changelog) | 12-14 API 更新 | 公共 Beta 新增独立 evaluator 检查交付结果；设置 outcome.max_iterations=2 可在首次判为 needs_revision 后修订一次并复查。独立 evaluator 不等于人工真值。 |
-| 12 | 多模态 / 中文语音 | [GPT-Live-1.2](https://developers.openai.com/api/docs/changelog) | 12-18 API 更新 | 实时视频输入与十种新增语音（含普通话 tanyang、bailin），支持将原始输入音频随转写委派给 Responses，并调节抢话/等待倾向；适合多语言语音 Agent 延迟与体验评测。 |
-| 13 | MCP / Swift | [官方 Swift SDK Tier 1](https://blog.modelcontextprotocol.io/) | 12-17 官方公告 | 支持 2026-07-28 规范，在两套计分规范上通过 100% 一致性测试；这是 SDK 认证升级，不是核心协议新版本。 |
-| 14 | ChatGPT / Codex / Harness | [Codex CLI 0.178.0 / 0.179.0](https://learn.chatgpt.com/docs/changelog) | 12-15 / 12-17 发布 | 0.178.0 在支持的聊天中提供 /goal 和 /persistent，符合条件且未设模型的新会话默认 GPT-6.3 Astra；0.179.0 改进终端操作。12-14 Chat/Work 合并开始推广。 |
-| 15 | Skills / 科研写作 | [TexAgent-Skills](https://arxiv.org/abs/2612.28517) | 12-17 首稿 | 750 个 LaTeX 仓库级任务，检查运行、同步、交付三类闭环；三种 Agent-模型组合平均 Completion 从 0.614→0.856。适合将编译、引用、图表一致性纳入自动验收。 |
+| 1 | RAG / AI 搜索 | [richkeyricks/rag-tutorial-richkeyrick](https://github.com/richkeyricks/rag-tutorial-richkeyrick) | GitHub | 英文资源，建议关注：Retrieval-Augmented Generation (RAG) Tutorial by RichKeyRick — build RAG apps with embeddings, vector search, and LLMs.（⭐ 1；更新 2026-12-11） |
+| 2 | AI Agent / 工具调用 | [launchdarkly-labs/devrel-agents-tutorial](https://github.com/launchdarkly-labs/devrel-agents-tutorial) | GitHub | 英文资源，建议关注：Multi-agent AI chatbot with dynamic    configuration using LangGraph   workflows, RAG search, MCP tools,   and LaunchDarkly AI Configs.   Control AI behavior, swap models   (Claude...（⭐ 7；更新 2026-12-15） |
+| 3 | RAG / AI 搜索 | [developerdatascience/docling-multimodal-rag](https://github.com/developerdatascience/docling-multimodal-rag) | GitHub | 英文资源，建议关注：A practical tutorial for building multimodal retrieval-augmented generation (RAG) applications with Docling, covering text, tables, images, OCR, embeddings, and vector search.（⭐ 0；更新 2026-12-12） |
+| 4 | RAG / AI 搜索 | [devesh-cmyk-zok/Vector-databases-and-RAG](https://github.com/devesh-cmyk-zok/Vector-databases-and-RAG) | GitHub | 英文资源，建议关注：Learning and practicing vector databases, embeddings, PostgreSQL hybrid search, and Retrieval-Augmented Generation (RAG) through hands-on tutorials and exercises.（⭐ 0；更新 2026-12-11） |
+| 5 | RAG / AI 搜索 | [kawsar-95/ai-learning-roadmap](https://github.com/kawsar-95/ai-learning-roadmap) | GitHub | 英文资源，建议关注：Single-file HTML reference guides on LLM Fundamentals, Prompt Engineering, and Context Engineering — dual-voice (technical + layman's terms) with diagrams and cited research.（⭐ 1；更新 2026-12-07） |
+| 6 | AI Agent / 工具调用 | [Evidence-Guided Scientific Agents for Molecular Photophysics](http://arxiv.org/abs/2612.31142v1) | arXiv | 英文资源，建议关注：LLM agents are increasingly used to explain molecular behavior, but they are typically judged on whether their predictions match reference answers, not on whether their evidence su...（paper；更新 2026-12-18） |
+| 7 | AI Agent / 工具调用 | [XAIHT/Tlamatini](https://github.com/XAIHT/Tlamatini) | GitHub | 英文资源，建议关注：Speak an idea. Build the real thing. Tlamatini brings AI to code, 3D worlds and hardware: voice, live editor tutoring, 86 workflow agents, 110 tools, Unreal Engine, Blender, STM32,...（⭐ 16；更新 2026-12-20） |
+| 8 | 后训练 / 强化学习 | [Dustin0420/llm-course-ch4-chinese-sentiment](https://huggingface.co/Dustin0420/llm-course-ch4-chinese-sentiment) | Hugging Face | 近期更新模型，tags: transformers, safetensors, bert, text-classification, arxiv:1910.09700, text-embeddings-inference, endpoints_compatible, region:us（likes 0；更新 2026-04-21） |
 
 <!-- WEEKLY_CHINESE_LLM_UPDATE:END -->
 
